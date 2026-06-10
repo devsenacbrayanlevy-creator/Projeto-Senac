@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Workspace Elite - Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#f8f9ff",
+                        "on-tertiary-fixed": "#021c39",
+                        "surface": "#f8f9ff",
+                        "on-primary-container": "#747676",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#324866",
+                        "primary": "#5d5f5f",
+                        "surface-dim": "#cbdbf5",
+                        "secondary-fixed": "#ffdbc8",
+                        "primary-fixed": "#e2e2e2",
+                        "secondary-container": "#fb7800",
+                        "on-primary-fixed-variant": "#454747",
+                        "on-background": "#0b1c30",
+                        "surface-container-highest": "#d3e4fe",
+                        "primary-fixed-dim": "#c6c6c7",
+                        "on-tertiary-container": "#617798",
+                        "surface-container-high": "#dce9ff",
+                        "surface-container": "#e5eeff",
+                        "on-secondary-fixed-variant": "#753400",
+                        "on-surface": "#0b1c30",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#eff4ff",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#b2c8ed",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-variant": "#d3e4fe",
+                        "surface-tint": "#5d5f5f",
+                        "primary-container": "#ffffff",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#d4e3ff",
+                        "tertiary-container": "#ffffff",
+                        "outline-variant": "#c4c7c8",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#321200",
+                        "secondary": "#994700",
+                        "on-surface-variant": "#444748",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed-dim": "#ffb68b",
+                        "outline": "#747878",
+                        "on-primary-fixed": "#1a1c1c",
+                        "background": "#f8f9ff",
+                        "inverse-surface": "#213145",
+                        "tertiary": "#4a5f7f",
+                        "on-secondary-container": "#592600",
+                        "inverse-primary": "#c6c6c7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "lg": "48px",
+                        "sm": "12px",
+                        "md": "24px",
+                        "container-max": "1440px",
+                        "base": "8px",
+                        "xl": "80px",
+                        "margin": "32px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "display": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "1", "fontWeight": "500"}],
+                        "headline-sm": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .login-card {
+            box-shadow: 0 4px 12px rgba(15, 39, 68, 0.05);
+            transition: transform 0.2s ease;
+        }
+        .input-focus-ring:focus-within {
+            box-shadow: 0 0 0 2px rgba(15, 39, 68, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col items-center justify-center p-md">
+<!-- Main Container -->
+<main class="w-full max-w-[440px] flex flex-col items-center">
+<!-- Branding -->
+<div class="mb-lg">
+<img alt="Senac Logo" class="h-20 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAj-1ZedgRh_Jmjqe2A8S9qSSDciBM3Zsz_IG70fIt6N2N61-z1vZYP9c1hlM4kmwDNpVFxelWrT2xj0Nra9I8eLnb8t34H5b3XbOv7br_JCMjMKQ3k53GFqHAHlS6Rn-Vzhd0-S1YnTLa1Qle3rHpFAzjTKsf6rGrXp23f_RWkpqyqc-st6UUz59A4BB0CnfYP_vGFOQ4bM2S4JOtzbywvYjmEb1rjNe_r5Ofb_doXOz2T5HDnmoxMWv5-io7yHzui1w"/>
+</div>
+<!-- Heading Section -->
+<div class="text-center mb-lg">
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-xs tracking-tight">Bem-vindo ao Workspace</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Acesse sua conta para gerenciar espaços e reservas.</p>
+</div>
+<!-- Login Card -->
+<div class="w-full bg-surface-container-lowest rounded-xl p-md md:p-lg border border-outline-variant login-card">
+<form class="space-y-md">
+<!-- Email Field -->
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant ml-xs" for="email">E-mail</label>
+<div class="relative flex items-center group">
+<span class="material-symbols-outlined absolute left-4 text-outline group-focus-within:text-secondary transition-colors">mail</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface-bright border border-outline-variant rounded-lg focus:outline-none focus:border-on-background focus:ring-1 focus:ring-on-background transition-all font-body-md text-on-surface placeholder:text-outline-variant" id="email" placeholder="nome@empresa.com.br" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-xs">
+<div class="flex justify-between items-center px-xs">
+<label class="font-label-md text-label-md text-on-surface-variant" for="password">Senha</label>
+<a class="font-label-md text-label-md text-secondary hover:underline" href="#">Esqueci minha senha</a>
+</div>
+<div class="relative flex items-center group">
+<span class="material-symbols-outlined absolute left-4 text-outline group-focus-within:text-secondary transition-colors">lock</span>
+<input class="w-full pl-12 pr-12 py-3 bg-surface-bright border border-outline-variant rounded-lg focus:outline-none focus:border-on-background focus:ring-1 focus:ring-on-background transition-all font-body-md text-on-surface placeholder:text-outline-variant" id="password" placeholder="••••••••" type="password"/>
+<button class="absolute right-4 text-outline-variant hover:text-outline transition-colors" type="button">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+</div>
+<!-- Remember Me -->
+<div class="flex items-center gap-xs px-xs">
+<input class="w-4 h-4 rounded border-outline-variant text-secondary-container focus:ring-secondary-container" id="remember" type="checkbox"/>
+<label class="font-body-sm text-body-sm text-on-surface-variant cursor-pointer" for="remember">Lembrar-me</label>
+</div>
+<!-- Primary Action -->
+<a
+    href="dashboard.html"
+    class="block text-center w-full bg-secondary-container hover:bg-secondary text-on-secondary py-3 px-md rounded-lg font-label-md text-label-md shadow-sm transition-all active:scale-[0.98]"
+>
+    Entrar
+</a>
+</form>
+<!-- Divider -->
+<div class="relative my-lg">
+<div class="absolute inset-0 flex items-center">
+<span class="w-full border-t border-outline-variant"></span>
+</div>
+<div class="relative flex justify-center">
+<span class="bg-surface-container-lowest px-md font-label-sm text-label-sm text-outline">Ou entre com</span>
+</div>
+</div>
+<!-- Social Logins -->
+<div class="grid grid-cols-2 gap-sm">
+<button class="flex items-center justify-center gap-xs py-2.5 px-md border border-outline-variant rounded-lg bg-surface-bright hover:bg-surface-container-low transition-colors active:scale-95">
+<img alt="Google" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida/AP1WRLvnrmErui5BanY6mjFbu-tz0gtDxwXrTjv0lFoIxMLyjbN9H6AkkHll9NYz13UNWMCzblsFOwr7DWej1cttIuKZILGCodpsSExhijT-eJl_sInpKnTlA9Ja5VMZmL7Yg6QEagagkUVqFOB99muytIm3LWjczF7jSJSj-Ji_Rh9ylEyIsWKkcYXQfes4P3dq7bTh3pfsVVQ7ZZGt43_tAcG0DF5WlVOhAOgmGWpdOwn326VeK-93jSewkfE"/>
+<span class="font-label-md text-label-md text-on-surface">Google</span>
+</button>
+<button class="flex items-center justify-center gap-xs py-2.5 px-md border border-outline-variant rounded-lg bg-surface-bright hover:bg-surface-container-low transition-colors active:scale-95">
+<img alt="Microsoft" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida/AP1WRLugWuxsyDX_YxxGZN14mc1MoFovZujFo6FXQb7vRFeWZTn0QBWGJrjL4W4g8IbH6n6Jy3uy4cHgqN4wwVkm807d0tAHW_7PDwdacvNt6Eh7MnlOf0K8q-Q3JumMeP2fcukAF44-O7Q8gfyRKrQWKKJMj9c-M15efrxtF2J-wCAnF-4bcRyMDhvLcBjVIpvbf--hd6mMHYHzV2fMY_2DaBp2IMpeSBe1RZ1yOIQ9k20ZSTk6oDgXPaWWHQ"/>
+<span class="font-label-md text-label-md text-on-surface">Microsoft</span>
+</button>
+</div>
+</div>
+<!-- Footer -->
+<footer class="mt-lg text-center">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Não tem uma conta? 
+                <a class="text-secondary font-label-md text-label-md ml-xs hover:underline" href="#">Solicite acesso</a>
+</p>
+</footer>
+</main>
+<!-- Visual Accents (Atmospheric) -->
+<div class="fixed top-0 left-0 w-full h-1 bg-secondary-container opacity-50"></div>
+<div class="fixed -bottom-24 -right-24 w-64 h-64 bg-secondary-container rounded-full blur-[100px] opacity-10 pointer-events-none"></div>
+<div class="fixed -top-24 -left-24 w-64 h-64 bg-on-tertiary-fixed rounded-full blur-[100px] opacity-5 pointer-events-none"></div>
+<script>
+        // Simple interactivity for the password toggle
+        document.querySelector('button[type="button"] span').addEventListener('click', function(e) {
+            const input = this.closest('.relative').querySelector('input');
+            if (input.type === 'password') {
+                input.type = 'text';
+                this.textContent = 'visibility_off';
+            } else {
+                input.type = 'password';
+                this.textContent = 'visibility';
+            }
+        });
+
+        // Handle button active state scale
+        const buttons = document.querySelectorAll('button');
+        buttons.forEach(btn => {
+            btn.addEventListener('mousedown', () => btn.classList.add('scale-95'));
+            btn.addEventListener('mouseup', () => btn.classList.remove('scale-95'));
+            btn.addEventListener('mouseleave', () => btn.classList.remove('scale-95'));
+        });
+    </script>
+</body></html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Principal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-surface": "#213145",
+                      "surface": "#f8f9ff",
+                      "surface-dim": "#cbdbf5",
+                      "on-tertiary-container": "#617798",
+                      "on-secondary-fixed": "#321200",
+                      "surface-container-lowest": "#ffffff",
+                      "on-background": "#0b1c30",
+                      "surface-tint": "#5d5f5f",
+                      "surface-variant": "#d3e4fe",
+                      "surface-container-high": "#dce9ff",
+                      "on-tertiary": "#ffffff",
+                      "on-surface-variant": "#444748",
+                      "on-secondary-container": "#592600",
+                      "tertiary-container": "#ffffff",
+                      "on-secondary-fixed-variant": "#753400",
+                      "error": "#ba1a1a",
+                      "outline-variant": "#c4c7c8",
+                      "primary": "#5d5f5f",
+                      "secondary-fixed": "#ffdbc8",
+                      "inverse-on-surface": "#eaf1ff",
+                      "on-surface": "#0b1c30",
+                      "surface-container-highest": "#d3e4fe",
+                      "on-tertiary-fixed-variant": "#324866",
+                      "secondary": "#994700",
+                      "tertiary-fixed-dim": "#b2c8ed",
+                      "tertiary-fixed": "#d4e3ff",
+                      "on-error": "#ffffff",
+                      "primary-fixed": "#e2e2e2",
+                      "inverse-primary": "#c6c6c7",
+                      "on-primary-fixed": "#1a1c1c",
+                      "secondary-fixed-dim": "#ffb68b",
+                      "on-secondary": "#ffffff",
+                      "surface-bright": "#f8f9ff",
+                      "error-container": "#ffdad6",
+                      "surface-container-low": "#eff4ff",
+                      "on-primary-container": "#747676",
+                      "on-error-container": "#93000a",
+                      "on-primary": "#ffffff",
+                      "on-tertiary-fixed": "#021c39",
+                      "background": "#f8f9ff",
+                      "outline": "#747878",
+                      "on-primary-fixed-variant": "#454747",
+                      "secondary-container": "#fb7800",
+                      "tertiary": "#4a5f7f",
+                      "surface-container": "#e5eeff",
+                      "primary-fixed-dim": "#c6c6c7",
+                      "primary-container": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "lg": "48px",
+                      "xs": "4px",
+                      "md": "24px",
+                      "base": "8px",
+                      "margin": "32px",
+                      "sm": "12px",
+                      "gutter": "24px",
+                      "xl": "80px",
+                      "container-max": "1440px"
+              },
+              "fontFamily": {
+                      "body-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "display": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "headline-lg-mobile": ["Inter"]
+              },
+              "fontSize": {
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "display": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-sm": ["12px", {"lineHeight": "1", "fontWeight": "500"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "headline-sm": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .tonal-layer-1 { background-color: #F8FAFC; }
+        .elevated-card { 
+            background-color: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(15, 39, 68, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .elevated-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(15, 39, 68, 0.08);
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #E2E8F0; border-radius: 10px; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body-md text-on-surface antialiased">
+<!-- Desktop Navigation Drawer -->
+<aside class="fixed left-0 top-0 h-screen hidden md:flex flex-col border-r border-outline-variant bg-surface-container-low w-72 z-50">
+<div class="px-md py-lg">
+        <img src="Senac_logo.svg.png" alt="" width="100">
+
+</div>
+<nav class="flex-1 px-sm space-y-base">
+<a class="flex items-center gap-sm bg-secondary-container text-on-secondary-container rounded-lg px-4 py-3" href="principal.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-body-md text-body-md">Principal</span>
+</a>
+<a class="flex items-center gap-sm text-on-surface-variant hover:bg-surface-container-highest rounded-lg px-4 py-3 transition-colors duration-200" href="spaces.html">
+<span class="material-symbols-outlined">workspaces</span>
+<span class="font-body-md text-body-md">Espaços</span>
+</a>
+<a class="flex items-center gap-sm text-on-surface-variant hover:bg-surface-container-highest rounded-lg px-4 py-3 transition-colors duration-200" href="novareserva.html">
+<span class="material-symbols-outlined">event_available</span>
+<span class="font-body-md text-body-md">Reserva de salas</span>
+</a>
+<a class="flex items-center gap-sm text-on-surface-variant hover:bg-surface-container-highest rounded-lg px-4 py-3 transition-colors duration-200" href="calendario.html">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-body-md text-body-md">Calendário</span>
+</a>
+<a class="flex items-center gap-sm text-on-surface-variant hover:bg-surface-container-highest rounded-lg px-4 py-3 transition-colors duration-200" href="gestaousuarios.html">
+<span class="material-symbols-outlined">group</span>
+<span class="font-body-md text-body-md">Usuários</span>
+</a>
+<a class="flex items-center gap-sm text-on-surface-variant hover:bg-surface-container-highest rounded-lg px-4 py-3 transition-colors duration-200" href="relatorios.html">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body-md text-body-md">Relatórios</span>
+</a>
+<a class="flex items-center gap-sm text-on-surface-variant hover:bg-surface-container-highest rounded-lg px-4 py-3 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md">Configurações</span>
+</a>
+</nav>
+<div class="p-md border-t border-outline-variant mt-auto">
+<div class="flex items-center gap-sm">
+<img alt="User Profile Avatar" class="w-10 h-10 rounded-full bg-surface-variant" src="https://lh3.googleusercontent.com/aida/AP1WRLs7UR9c6oqCO7919HJE3l7i8aUlbUPb5ZhqDmkRQQlJGa7dXKU2L1JnN11irOOl_eMQImN9iQDV8A1R8DF9CYMR5CsceIlvnNqB1PUowYQS9hHJoH_TQ_gltELz5g5tonhhO6YFRZXc8upWJY3SQeZPCIHbCCBNMuDk3U2_105-1lw-B-MNWMeGZne0D_BxI4V1wOXd7BZGGdtqj2ErL9zCSefEuRMVjzvGCSh9YhXOKNTZQLaaQGWjsQc"/>
+<div>
+<p class="font-label-md text-on-surface">Fulano Ciclano</p>
+<p class="text-xs text-on-surface-variant">Professor de alguma coisa</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Top App Bar (Mobile & Header Context) -->
+<header class="sticky top-0 w-full z-40 flex justify-between items-center px-md py-base border-b border-outline-variant bg-surface md:pl-80">
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Dashboard</h2>
+<div class="flex items-center gap-base">
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+</button>
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-transform active:scale-95 relative">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-secondary rounded-full"></span>
+</button>
+<img alt="Profile" class="md:hidden w-8 h-8 rounded-full ml-base border border-outline-variant" src="https://lh3.googleusercontent.com/aida/AP1WRLudij29TDmB2_QID3qUTeFVikwxtbffOiMpPzO9gpyaxXxWmygrnJroo1USOeh90bkKDJI5cQ-tnYdUUQKPScPgkGZtE8VEUH4Kcz5mJqXdRItWzDFtENafL1ZC7W_y2UrTfxQzCIa2TauHN-xBrdB7KJ__oEi2DqwQ2KJ4tjwUxdPGnnLshfzF6eS7X86AFgr3HvogAc8p2h1wXz6kjc-5bh7ox-zpRmNS7pHHfO8DNdxYmYA69JQ4v3o"/>
+</div>
+</header>
+<!-- Main Content -->
+<main class="md:ml-72 min-h-screen pb-32 md:pb-lg">
+<div class="max-w-[1440px] mx-auto px-md py-lg space-y-lg">
+<!-- Hero Stats Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Large Stats: Available Spaces -->
+<div class="md:col-span-8 elevated-card p-md rounded-xl flex flex-col justify-between min-h-[200px] relative overflow-hidden group">
+<div class="z-10">
+<h3 class="font-label-md text-on-surface-variant uppercase tracking-wider">Espaços Disponíveis</h3>
+<div class="mt-base flex items-baseline gap-xs">
+<span class="font-display text-display text-on-surface">42</span>
+<span class="font-headline-sm text-secondary">salas de reunião</span>
+</div>
+<p class="mt-base text-body-sm text-on-surface-variant max-w-xs">Capacidade otimizada para o turno da manhã. Verifique a ocupação em tempo real abaixo.</p>
+</div>
+<div class="absolute -right-8 -bottom-8 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-[160px]">meeting_room</span>
+</div>
+<div class="mt-md">
+<button class="bg-secondary text-on-tertiary px-md py-base rounded-lg font-label-md hover:opacity-90 transition-opacity">Ver todos os espaços</button>
+</div>
+</div>
+<!-- Occupancy Rate -->
+<div class="md:col-span-4 elevated-card p-md rounded-xl flex flex-col items-center justify-center text-center space-y-sm bg-inverse-surface text-on-tertiary">
+<h3 class="font-label-md text-on-tertiary-fixed-variant uppercase">Taxa de Ocupação</h3>
+<div class="relative w-32 h-32 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-on-surface-variant/20" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-width="8"></circle>
+<circle cx="64" cy="64" fill="transparent" r="58" stroke="#fb7800" stroke-dasharray="364.4" stroke-dashoffset="91.1" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<span class="absolute font-headline-lg text-headline-lg">75%</span>
+</div>
+<p class="text-body-sm text-on-tertiary-fixed-variant">8% superior à semana passada</p>
+</div>
+</section>
+<!-- Lower Grid: Reservations & Charts -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Today's Reservations -->
+<div class="lg:col-span-4 space-y-md">
+<div class="flex justify-between items-center">
+<h3 class="font-headline-sm text-on-surface">Reservas de Hoje</h3>
+<a class="text-secondary font-label-md hover:underline" href="#">Ver tudo</a>
+</div>
+<div class="space-y-base">
+<div class="elevated-card p-base rounded-xl flex items-center gap-md border-l-4 border-secondary">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined">video_call</span>
+</div>
+<div class="flex-1">
+<h4 class="font-label-md text-on-surface">Sala Innovate</h4>
+<p class="text-xs text-on-surface-variant">09:00 - 10:30 • Marcus Chen</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</div>
+<div class="elevated-card p-base rounded-xl flex items-center gap-md border-l-4 border-outline">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined">podium</span>
+</div>
+<div class="flex-1">
+<h4 class="font-label-md text-on-surface">Auditório Principal</h4>
+<p class="text-xs text-on-surface-variant">14:00 - 17:00 • Workshop RH</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</div>
+</div>
+<div class="mt-lg">
+<h3 class="font-headline-sm text-on-surface mb-md">Próximas Reservas</h3>
+<div class="bg-surface-container-low rounded-xl p-md">
+<div class="flex items-start gap-md pb-md border-b border-outline-variant">
+<div class="text-center bg-white rounded-lg p-xs shadow-sm min-w-[48px]">
+<p class="text-[10px] uppercase text-on-surface-variant">Amanhã</p>
+<p class="font-bold text-lg text-on-surface">15</p>
+</div>
+<div>
+<h4 class="font-label-md text-on-surface">Reunião de Alinhamento Q3</h4>
+<p class="text-xs text-on-surface-variant">Sala Vision • 10:00</p>
+</div>
+</div>
+<div class="flex items-start gap-md pt-md">
+<div class="text-center bg-white rounded-lg p-xs shadow-sm min-w-[48px]">
+<p class="text-[10px] uppercase text-on-surface-variant">Qui</p>
+<p class="font-bold text-lg text-on-surface">17</p>
+</div>
+<div>
+<h4 class="font-label-md text-on-surface">Team Building</h4>
+<p class="text-xs text-on-surface-variant">Área Lounge • 16:00</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Usage Chart -->
+<div class="lg:col-span-8 elevated-card p-md rounded-xl space-y-md">
+<div class="flex justify-between items-center">
+<div>
+<h3 class="font-headline-sm text-on-surface">Utilização de Espaços</h3>
+<p class="text-body-sm text-on-surface-variant">Frequência semanal por departamento</p>
+</div>
+<select class="bg-surface border border-outline-variant rounded-lg text-sm px-base py-xs focus:ring-secondary focus:border-secondary">
+<option>Últimos 7 dias</option>
+<option>Últimos 30 dias</option>
+</select>
+</div>
+<div class="h-64 w-full flex items-end justify-between gap-base pt-md">
+<!-- Simple CSS Bar Chart -->
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full bg-surface-container-highest rounded-t-lg relative overflow-hidden h-[40%] transition-all duration-300 group-hover:bg-secondary/40">
+<div class="absolute bottom-0 w-full bg-secondary h-0 transition-all duration-700" style="height: 100%;"></div>
+</div>
+<span class="text-[10px] mt-base text-on-surface-variant">Seg</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full bg-surface-container-highest rounded-t-lg relative overflow-hidden h-[65%] transition-all duration-300 group-hover:bg-secondary/40">
+<div class="absolute bottom-0 w-full bg-secondary h-0 transition-all duration-700 delay-100" style="height: 100%;"></div>
+</div>
+<span class="text-[10px] mt-base text-on-surface-variant">Ter</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full bg-surface-container-highest rounded-t-lg relative overflow-hidden h-[85%] transition-all duration-300 group-hover:bg-secondary/40">
+<div class="absolute bottom-0 w-full bg-secondary h-0 transition-all duration-700 delay-200" style="height: 100%;"></div>
+</div>
+<span class="text-[10px] mt-base text-on-surface-variant">Qua</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full bg-surface-container-highest rounded-t-lg relative overflow-hidden h-[70%] transition-all duration-300 group-hover:bg-secondary/40">
+<div class="absolute bottom-0 w-full bg-secondary h-0 transition-all duration-700 delay-300" style="height: 100%;"></div>
+</div>
+<span class="text-[10px] mt-base text-on-surface-variant">Qui</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full bg-surface-container-highest rounded-t-lg relative overflow-hidden h-[95%] transition-all duration-300 group-hover:bg-secondary/40">
+<div class="absolute bottom-0 w-full bg-secondary h-0 transition-all duration-700 delay-400" style="height: 100%;"></div>
+</div>
+<span class="text-[10px] mt-base text-on-surface-variant">Sex</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full bg-surface-container-highest rounded-t-lg relative overflow-hidden h-[30%] transition-all duration-300 group-hover:bg-secondary/40">
+<div class="absolute bottom-0 w-full bg-secondary h-0 transition-all duration-700 delay-500" style="height: 100%;"></div>
+</div>
+<span class="text-[10px] mt-base text-on-surface-variant">Sáb</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full bg-surface-container-highest rounded-t-lg relative overflow-hidden h-[15%] transition-all duration-300 group-hover:bg-secondary/40">
+<div class="absolute bottom-0 w-full bg-secondary h-0 transition-all duration-700 delay-600" style="height: 100%;"></div>
+</div>
+<span class="text-[10px] mt-base text-on-surface-variant">Dom</span>
+</div>
+</div>
+<div class="mt-md pt-md border-t border-outline-variant grid grid-cols-2 gap-md">
+<div>
+<p class="text-xs text-on-surface-variant">Horário de Pico</p>
+<p class="font-label-md text-on-surface">14:00 - 16:00</p>
+</div>
+<div>
+<p class="text-xs text-on-surface-variant">Andar mais usado</p>
+<p class="font-label-md text-on-surface">4º Andar (Norte)</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Floating Action Button (FAB) -->
+<button class="fixed bottom-24 right-6 md:bottom-12 md:right-12 w-14 h-14 bg-secondary text-on-tertiary rounded-2xl shadow-xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-40 group">
+<span class="material-symbols-outlined text-[32px]">add</span>
+<span class="absolute right-full mr-4 bg-on-background text-white px-3 py-1 rounded text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity hidden md:block">Nova Reserva</span>
+</button>
+</body></html>

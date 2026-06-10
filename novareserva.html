@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nova Reserva</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#213145",
+                        "surface": "#f8f9ff",
+                        "surface-dim": "#cbdbf5",
+                        "on-tertiary-container": "#617798",
+                        "on-secondary-fixed": "#321200",
+                        "surface-container-lowest": "#ffffff",
+                        "on-background": "#0b1c30",
+                        "surface-tint": "#5d5f5f",
+                        "surface-variant": "#d3e4fe",
+                        "surface-container-high": "#dce9ff",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#444748",
+                        "on-secondary-container": "#592600",
+                        "tertiary-container": "#ffffff",
+                        "on-secondary-fixed-variant": "#753400",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#c4c7c8",
+                        "primary": "#5d5f5f",
+                        "secondary-fixed": "#ffdbc8",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-surface": "#0b1c30",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-tertiary-fixed-variant": "#324866",
+                        "secondary": "#994700",
+                        "tertiary-fixed-dim": "#b2c8ed",
+                        "tertiary-fixed": "#d4e3ff",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#e2e2e2",
+                        "inverse-primary": "#c6c6c7",
+                        "on-primary-fixed": "#1a1c1c",
+                        "secondary-fixed-dim": "#ffb68b",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#f8f9ff",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#eff4ff",
+                        "on-primary-container": "#747676",
+                        "on-error-container": "#93000a",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed": "#021c39",
+                        "background": "#f8f9ff",
+                        "outline": "#747878",
+                        "on-primary-fixed-variant": "#454747",
+                        "secondary-container": "#fb7800",
+                        "tertiary": "#4a5f7f",
+                        "surface-container": "#e5eeff",
+                        "primary-fixed-dim": "#c6c6c7",
+                        "primary-container": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "48px",
+                        "xs": "4px",
+                        "md": "24px",
+                        "base": "8px",
+                        "margin": "32px",
+                        "sm": "12px",
+                        "gutter": "24px",
+                        "xl": "80px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "display": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "1", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #0F2744 !important;
+            box-shadow: 0 0 0 2px rgba(15, 39, 68, 0.1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface">
+<!-- Top AppBar (Mobile/Global Header) -->
+<header class="sticky top-0 w-full z-40 flex justify-between items-center px-md py-base border-b border-outline-variant bg-surface-container-lowest">
+<div class="flex items-center gap-sm">
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-on-surface">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm font-bold text-on-surface">Nova Reserva</h1>
+</div>
+<div class="flex items-center gap-sm">
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-on-surface">notifications</span>
+</button>
+</div>
+</header>
+<div class="flex">
+<!-- Navigation Drawer (Desktop Only) -->
+<aside class="fixed left-0 top-0 h-screen hidden md:flex flex-col border-r border-outline-variant bg-surface-container-low w-72 z-50">
+<div class="p-md flex items-center gap-sm">
+<div class="w-10 h-10 bg-secondary-container rounded-lg flex items-center justify-center text-on-secondary-container"> 
+</div>
+<span class="font-headline-md text-headline-md font-bold text-on-surface">Nova Reserva</span>
+</div>
+<nav class="flex-1 px-sm py-md space-y-xs">
+<a class="flex items-center gap-sm text-on-surface-variant hover:bg-surface-container-highest rounded-lg px-4 py-3 transition-colors" href="principal.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md text-body-md">Principal</span>
+</a>
+<a class="flex items-center gap-sm text-on-surface-variant hover:bg-surface-container-highest rounded-lg px-4 py-3 transition-colors" href="spaces.html">
+<span class="material-symbols-outlined">workspaces</span>
+<span class="font-body-md text-body-md">Espaços</span>
+</a>
+<a class="flex items-center gap-sm bg-secondary-container text-on-secondary-container rounded-lg px-4 py-3" href="novareserva.html">
+<span class="material-symbols-outlined">event_available</span>
+<span class="font-body-md text-body-md">Reserva de salas</span>
+</a>
+<a class="flex items-center gap-sm text-on-surface-variant hover:bg-surface-container-highest rounded-lg px-4 py-3 transition-colors" href="calendario.html">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-body-md text-body-md">Calendário</span>
+</a>
+<a class="flex items-center gap-sm text-on-surface-variant hover:bg-surface-container-highest rounded-lg px-4 py-3 transition-colors" href="gestaousuarios.html">
+<span class="material-symbols-outlined">group</span>
+<span class="font-body-md text-body-md">Usuários</span>
+</a>
+<a class="flex items-center gap-sm text-on-surface-variant hover:bg-surface-container-highest rounded-lg px-4 py-3 transition-colors" href="relatorios.html">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body-md text-body-md">Relatórios</span>
+</a>
+<a class="flex items-center gap-sm text-on-surface-variant hover:bg-surface-container-highest rounded-lg px-4 py-3 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Configurações</span>
+</a>
+</nav>
+<div class="p-md border-t border-outline-variant mt-auto">
+<div class="flex items-center gap-sm">
+<img alt="User Profile Avatar" class="w-10 h-10 rounded-full bg-surface-variant" src="https://lh3.googleusercontent.com/aida/AP1WRLs7UR9c6oqCO7919HJE3l7i8aUlbUPb5ZhqDmkRQQlJGa7dXKU2L1JnN11irOOl_eMQImN9iQDV8A1R8DF9CYMR5CsceIlvnNqB1PUowYQS9hHJoH_TQ_gltELz5g5tonhhO6YFRZXc8upWJY3SQeZPCIHbCCBNMuDk3U2_105-1lw-B-MNWMeGZne0D_BxI4V1wOXd7BZGGdtqj2ErL9zCSefEuRMVjzvGCSh9YhXOKNTZQLaaQGWjsQc"/>
+<div>
+<p class="font-label-md text-on-surface">Fulano Ciclano</p>
+<p class="text-xs text-on-surface-variant">Professor de alguma coisa</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-72 min-h-screen bg-surface">
+<div class="max-w-3xl mx-auto px-md py-lg md:py-xl">
+<!-- Section Header -->
+<div class="mb-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Detalhes da Reserva</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Preencha as informações abaixo para agendar seu espaço de trabalho.</p>
+</div>
+<!-- Form Card -->
+<div class="bg-surface-container-lowest p-md md:p-lg rounded-xl shadow-[0_4px_12px_rgba(15,39,68,0.05)] border border-outline-variant">
+<form class="space-y-md">
+<!-- Solicitante -->
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant" for="solicitante">Solicitante</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">person</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface-container-low border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface transition-all focus:ring-0" id="solicitante" placeholder="Digite o nome do solicitante" type="text" value="Marcus Chen"/>
+</div>
+</div>
+<!-- Date Picker -->
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant" for="data">Data da Reserva</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">calendar_today</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface-container-low border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface transition-all focus:ring-0" id="data" type="date"/>
+</div>
+</div>
+<!-- Time Range -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant" for="inicio">Horário de Início</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">schedule</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface-container-low border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface transition-all focus:ring-0" id="inicio" type="time"/>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant" for="fim">Horário de Término</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">schedule</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface-container-low border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface transition-all focus:ring-0" id="fim" type="time"/>
+</div>
+</div>
+</div>
+<!-- Purpose and Participants -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant" for="finalidade">Finalidade</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">category</span>
+<select class="w-full pl-10 pr-10 py-3 bg-surface-container-low border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface appearance-none transition-all focus:ring-0" id="finalidade">
+<option value="meeting">Meeting</option>
+<option value="workshop">Workshop</option>
+<option value="training">Training</option>
+<option value="other">Outros</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant" for="participantes">Número de Participantes</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">groups</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface-container-low border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface transition-all focus:ring-0" id="participantes" max="50" min="1" placeholder="Ex: 4" type="number"/>
+</div>
+</div>
+</div>
+<!-- Observations -->
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant" for="observacoes">Observações</label>
+<textarea class="w-full px-4 py-3 bg-surface-container-low border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface transition-all focus:ring-0 resize-none" id="observacoes" placeholder="Algum detalhe adicional sobre a reserva?" rows="4"></textarea>
+</div>
+<!-- Confirm Button -->
+<div class="pt-base">
+<button class="w-full bg-secondary-container text-on-secondary-container font-headline-sm text-headline-sm font-bold py-4 rounded-xl shadow-lg hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-sm" type="submit">
+<span class="material-symbols-outlined">check_circle</span>
+                                Confirmar Reserva
+                            </button>
+</div>
+</form>
+</div>
+<!-- Subtle Decorative Element -->
+<div class="mt-lg flex items-center justify-center gap-md opacity-20 grayscale pointer-events-none">
+<span class="material-symbols-outlined text-[48px]">corporate_fare</span>
+<span class="material-symbols-outlined text-[48px]">nest_remote_comfort_sensor</span>
+<span class="material-symbols-outlined text-[48px]">domain_verification</span>
+</div>
+</div>
+</main>
+</div>
+<script>
+        // Micro-interaction for the button
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalContent = btn.innerHTML;
+            
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Processando...';
+            btn.classList.add('opacity-80');
+            
+            setTimeout(() => {
+                btn.innerHTML = '<span class="material-symbols-outlined">done_all</span> Reserva Confirmada!';
+                btn.classList.remove('bg-secondary-container');
+                btn.classList.add('bg-green-600', 'text-white');
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalContent;
+                    btn.classList.remove('bg-green-600', 'text-white', 'opacity-80');
+                    btn.classList.add('bg-secondary-container');
+                }, 3000);
+            }, 1500);
+        });
+
+        // Set default date to today
+        const dateInput = document.getElementById('data');
+        if (dateInput) {
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.value = today;
+        }
+    </script>
+</body></html>

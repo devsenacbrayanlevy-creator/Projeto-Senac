@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Usuários</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9ff;
+        }
+        .user-row-transition {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .user-row-transition:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(15, 39, 68, 0.05);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-surface": "#213145",
+                      "surface": "#f8f9ff",
+                      "surface-dim": "#cbdbf5",
+                      "on-tertiary-container": "#617798",
+                      "on-secondary-fixed": "#321200",
+                      "surface-container-lowest": "#ffffff",
+                      "on-background": "#0b1c30",
+                      "surface-tint": "#5d5f5f",
+                      "surface-variant": "#d3e4fe",
+                      "surface-container-high": "#dce9ff",
+                      "on-tertiary": "#ffffff",
+                      "on-surface-variant": "#444748",
+                      "on-secondary-container": "#592600",
+                      "tertiary-container": "#ffffff",
+                      "on-secondary-fixed-variant": "#753400",
+                      "error": "#ba1a1a",
+                      "outline-variant": "#c4c7c8",
+                      "primary": "#5d5f5f",
+                      "secondary-fixed": "#ffdbc8",
+                      "inverse-on-surface": "#eaf1ff",
+                      "on-surface": "#0b1c30",
+                      "surface-container-highest": "#d3e4fe",
+                      "on-tertiary-fixed-variant": "#324866",
+                      "secondary": "#994700",
+                      "tertiary-fixed-dim": "#b2c8ed",
+                      "tertiary-fixed": "#d4e3ff",
+                      "on-error": "#ffffff",
+                      "primary-fixed": "#e2e2e2",
+                      "inverse-primary": "#c6c6c7",
+                      "on-primary-fixed": "#1a1c1c",
+                      "secondary-fixed-dim": "#ffb68b",
+                      "on-secondary": "#ffffff",
+                      "surface-bright": "#f8f9ff",
+                      "error-container": "#ffdad6",
+                      "surface-container-low": "#eff4ff",
+                      "on-primary-container": "#747676",
+                      "on-error-container": "#93000a",
+                      "on-primary": "#ffffff",
+                      "on-tertiary-fixed": "#021c39",
+                      "background": "#f8f9ff",
+                      "outline": "#747878",
+                      "on-primary-fixed-variant": "#454747",
+                      "secondary-container": "#fb7800",
+                      "tertiary": "#4a5f7f",
+                      "surface-container": "#e5eeff",
+                      "primary-fixed-dim": "#c6c6c7",
+                      "primary-container": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "lg": "48px",
+                      "xs": "4px",
+                      "md": "24px",
+                      "base": "8px",
+                      "margin": "32px",
+                      "sm": "12px",
+                      "gutter": "24px",
+                      "xl": "80px",
+                      "container-max": "1440px"
+              },
+              "fontFamily": {
+                      "body-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "display": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "headline-lg-mobile": ["Inter"]
+              },
+              "fontSize": {
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "display": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-sm": ["12px", {"lineHeight": "1", "fontWeight": "500"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "headline-sm": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface">
+<!-- Desktop Navigation Drawer -->
+<aside class="fixed left-0 top-0 h-screen hidden md:flex flex-col border-r border-outline-variant bg-surface-container-low w-72 z-50">
+<div class="px-md py-lg">
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface">Workspace Manager</h1>
+</div>
+<nav class="flex-grow px-sm space-y-base">
+<a class="flex items-center gap-sm text-on-surface-variant hover:bg-surface-container-highest rounded-lg px-4 py-3 transition-colors duration-200" href="principal.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-md text-body-md">Principal</span>
+</a>
+<a class="flex items-center gap-sm text-on-surface-variant hover:bg-surface-container-highest rounded-lg px-4 py-3 transition-colors duration-200" href="spaces.html">
+<span class="material-symbols-outlined" data-icon="workspaces">workspaces</span>
+<span class="font-body-md text-body-md">Espaços</span>
+</a>
+<a class="flex items-center gap-sm text-on-surface-variant hover:bg-surface-container-highest rounded-lg px-4 py-3 transition-colors duration-200" href="novareserva.html">
+<span class="material-symbols-outlined" data-icon="event_available">event_available</span>
+<span class="font-body-md text-body-md">Reserva de salas</span>
+</a>
+<a class="flex items-center gap-sm text-on-surface-variant hover:bg-surface-container-highest rounded-lg px-4 py-3 transition-colors duration-200" href="calendario.html">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-body-md text-body-md">Calendário</span>
+</a>
+<a class="flex items-center gap-sm bg-secondary-container text-on-secondary-container rounded-lg px-4 py-3 shadow-sm" href="gestaousuarios.html">
+<span class="material-symbols-outlined" data-icon="group" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-body-md text-body-md font-semibold">Usuários</span>
+</a>
+<a class="flex items-center gap-sm text-on-surface-variant hover:bg-surface-container-highest rounded-lg px-4 py-3 transition-colors duration-200" href="relatorios.html">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-body-md text-body-md">Relatórios</span>
+</a>
+<a class="flex items-center gap-sm text-on-surface-variant hover:bg-surface-container-highest rounded-lg px-4 py-3 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-md text-body-md">Configurações</span>
+</a>
+</nav>
+<div class="p-md border-t border-outline-variant mt-auto">
+<div class="flex items-center gap-sm">
+<img alt="User Profile Avatar" class="w-10 h-10 rounded-full bg-surface-variant" src="https://lh3.googleusercontent.com/aida/AP1WRLs7UR9c6oqCO7919HJE3l7i8aUlbUPb5ZhqDmkRQQlJGa7dXKU2L1JnN11irOOl_eMQImN9iQDV8A1R8DF9CYMR5CsceIlvnNqB1PUowYQS9hHJoH_TQ_gltELz5g5tonhhO6YFRZXc8upWJY3SQeZPCIHbCCBNMuDk3U2_105-1lw-B-MNWMeGZne0D_BxI4V1wOXd7BZGGdtqj2ErL9zCSefEuRMVjzvGCSh9YhXOKNTZQLaaQGWjsQc"/>
+<div>
+<p class="font-label-md text-on-surface">Fulano Ciclano</p>
+<p class="text-xs text-on-surface-variant">Professor de alguma coisa</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Mobile Top Bar -->
+<header class="sticky top-0 w-full z-40 flex md:hidden justify-between items-center px-md py-base bg-surface border-b border-outline-variant">
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Workspace Manager</h2>
+<div class="flex gap-sm">
+<button class="hover:bg-surface-container-high rounded-full p-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<button class="hover:bg-surface-container-high rounded-full p-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="md:ml-72 min-h-screen pb-24 md:pb-0">
+<div class="max-w-[1440px] mx-auto px-md md:px-margin py-lg">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-md mb-xl">
+<div>
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background mb-base">Gestão de Usuários</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Controle permissões e visualize a atividade dos colaboradores no sistema.</p>
+</div>
+<button class="bg-secondary-container text-on-secondary-container px-md py-3 rounded-xl font-label-md flex items-center justify-center gap-base shadow-sm hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="person_add">person_add</span>
+                    Novo Usuário
+                </button>
+</div>
+<!-- Search and Filter Bar -->
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-sm mb-lg flex flex-col md:flex-row gap-md items-center">
+<div class="relative w-full md:flex-grow">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface-container-low border border-outline-variant rounded-lg focus:ring-2 focus:ring-secondary focus:border-secondary font-body-md text-on-surface outline-none transition-all" placeholder="Buscar usuários por nome ou email..." type="text"/>
+</div>
+<div class="flex gap-sm w-full md:w-auto">
+<button class="flex items-center gap-xs px-4 py-3 bg-surface-container-low border border-outline-variant rounded-lg text-on-surface-variant font-label-md hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="filter_list">filter_list</span>
+                        Filtros
+                    </button>
+<button class="flex items-center gap-xs px-4 py-3 bg-surface-container-low border border-outline-variant rounded-lg text-on-surface-variant font-label-md hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+                        Exportar
+                    </button>
+</div>
+</div>
+<!-- Users List (Zebra Striped Rows) -->
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden border border-outline-variant">
+<div class="hidden md:grid grid-cols-12 gap-gutter px-md py-4 bg-surface-container text-on-surface-variant font-label-md border-b border-outline-variant">
+<div class="col-span-5">Usuário</div>
+<div class="col-span-2">Cargo</div>
+<div class="col-span-2">Status</div>
+<div class="col-span-2">Último Acesso</div>
+<div class="col-span-1 text-right">Ações</div>
+</div>
+<div class="divide-y divide-outline-variant">
+<!-- User Row 1 -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center px-md py-4 hover:bg-surface-container-low user-row-transition bg-surface-container-lowest">
+<div class="col-span-1 md:col-span-5 flex items-center gap-md">
+<img alt="User Avatar" class="w-12 h-12 rounded-full object-cover" data-alt="A headshot of a middle-aged man with short dark hair and a professional look. He is wearing a minimalist charcoal grey sweater. The background is a clean, bright corporate office with soft natural lighting and light wood textures. The visual style is premium and corporate, aligning with a modern professional app." src="https://lh3.googleusercontent.com/aida/AP1WRLvl-xWb77XYVPsWqAvH5OlY9Q5xEzl_ZlzYFd45hXpDH1E18fj37qFfioLZ5j-Sqt2YEvcthuCfOLEZBcVxs4MlO3uObZMw7VK1VBcyo8X9EvbWYha_vvLf0noCv47E2LucGd77FYMXW0IC9xNEVGRBmLT0UYjKrtSuirNkxWNKH0qkIK7kVFX5ztJba1BxSrQo0Ax9NtahOzJA3UrzQaWG1Yrl002RF1hUuT2-v2EKxaZCBkqpjiLECg"/>
+<div>
+<h3 class="font-label-md text-on-surface">Ricardo Silveira</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">ricardo.silveira@corporativo.com</p>
+</div>
+</div>
+<div class="col-span-1 md:col-span-2">
+<span class="inline-flex items-center px-3 py-1 bg-on-tertiary-fixed text-on-tertiary rounded-full font-label-sm text-[10px] uppercase tracking-wider">Admin</span>
+</div>
+<div class="col-span-1 md:col-span-2 flex items-center gap-xs">
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+<span class="font-label-md text-on-surface">Ativo</span>
+</div>
+<div class="hidden md:block col-span-2 font-body-sm text-on-surface-variant">Hoje, 10:45</div>
+<div class="col-span-1 flex justify-end">
+<button class="p-2 hover:bg-surface-container-highest rounded-full text-on-surface-variant transition-all active:scale-90">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</div>
+<!-- User Row 2 -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center px-md py-4 hover:bg-surface-container-low user-row-transition bg-surface-container-low/50">
+<div class="col-span-1 md:col-span-5 flex items-center gap-md">
+<img alt="User Avatar" class="w-12 h-12 rounded-full object-cover" data-alt="A portrait of a professional woman with blonde hair, smiling confidently. She is wearing a modern cream-colored blazer. The background is an airy, bright office lobby with blurred architectural details and large windows providing soft, even light. The mood is corporate, friendly, and polished." src="https://lh3.googleusercontent.com/aida/AP1WRLsOVgpQ53_Fp0x0slNCYY7TUfGl4LA7aFdDciwmCV9XaifM5j2_0OfFscO--7Pg-DYHYGeR_TwGRvJTr9lNYrUQpZsKVGDmIDL9eudUjQDLKr6o1R5QuKwmNPFUGjY7d2JLeVC3VWC5XHmNoekqsbTaJn6UB4uIlQb3ebx6ydgwm4rNNtyAsvjGVBHFqXZgnW0Du1o0dGLUPP7D7yzmEu3cwEhj8OTr9oHcQMc9wgWW5cfaDCURYllZdA"/>
+<div>
+<h3 class="font-label-md text-on-surface">Amanda Oliveira</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">amanda.oliveira@corporativo.com</p>
+</div>
+</div>
+<div class="col-span-1 md:col-span-2">
+<span class="inline-flex items-center px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full font-label-sm text-[10px] uppercase tracking-wider">Manager</span>
+</div>
+<div class="col-span-1 md:col-span-2 flex items-center gap-xs">
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+<span class="font-label-md text-on-surface">Ativo</span>
+</div>
+<div class="hidden md:block col-span-2 font-body-sm text-on-surface-variant">Ontem, 16:20</div>
+<div class="col-span-1 flex justify-end">
+<button class="p-2 hover:bg-surface-container-highest rounded-full text-on-surface-variant transition-all active:scale-90">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</div>
+<!-- User Row 3 -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center px-md py-4 hover:bg-surface-container-low user-row-transition bg-surface-container-lowest">
+<div class="col-span-1 md:col-span-5 flex items-center gap-md">
+<img alt="User Avatar" class="w-12 h-12 rounded-full object-cover" data-alt="A focused young man with glasses and a short beard. He is wearing a crisp white dress shirt. The setting is a minimalist workstation with a shallow depth of field, highlighting his professional and tech-savvy persona. The lighting is crisp and cool, reflecting a clean SaaS environment." src="https://lh3.googleusercontent.com/aida/AP1WRLvD18ecda5Li0KuOG8tL2TdQ0jMNIujULgPSbkSfVZzramdKKYgNwVnyw4KYRJqI1gyHm5K4aiUfwyaiQLBKA2KuPHMs12jmAzwfnev-HihXi-iZRQ9pNDfqtlfztSIfBNHbY9jnenD5lEPMEARkpKDb1UC4QoA_4E9U1EOAa96RwFD1z7ScGwdKxyMylE4aS3vaaAOb3wyPPhZmz8vJWYUr0zEyCZzMbyuA93n4pYp1AGNfrw_mcWRF9M"/>
+<div>
+<h3 class="font-label-md text-on-surface">Lucas Ferreira</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">lucas.ferreira@corporativo.com</p>
+</div>
+</div>
+<div class="col-span-1 md:col-span-2">
+<span class="inline-flex items-center px-3 py-1 bg-outline-variant text-on-surface-variant rounded-full font-label-sm text-[10px] uppercase tracking-wider">Colaborador</span>
+</div>
+<div class="col-span-1 md:col-span-2 flex items-center gap-xs">
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+<span class="font-label-md text-on-surface">Ativo</span>
+</div>
+<div class="hidden md:block col-span-2 font-body-sm text-on-surface-variant">Hoje, 09:12</div>
+<div class="col-span-1 flex justify-end">
+<button class="p-2 hover:bg-surface-container-highest rounded-full text-on-surface-variant transition-all active:scale-90">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</div>
+<!-- User Row 4 -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center px-md py-4 hover:bg-surface-container-low user-row-transition bg-surface-container-low/50">
+<div class="col-span-1 md:col-span-5 flex items-center gap-md">
+<img alt="User Avatar" class="w-12 h-12 rounded-full object-cover" data-alt="A portrait of a professional woman with brown hair, dressed in a smart dark blue blazer. The background is a clean white wall with soft ambient lighting. Her expression is helpful and organized, fitting the image of an office administrator. The overall aesthetic is calm, clear, and high-end." src="https://lh3.googleusercontent.com/aida/AP1WRLvlq_c9cyrSlESSnHJyZOu-PHC0fMSHSBhHSn4MCYJe9muYWwJwmd4657SIzhJvZc8EtlxSvMBtDp4aYlP-7U_3E_MOtiTuSGWSe0cIfX_C4lSomQp8osj7u5j2tObBRk5Chde1EZ7gBMX5VV49NYX2ayWmc9REK-KBp9VYc29GJDBFXsavUS2ZBupF_wRJbOlWYW8fXq4eclczlt9NhIR9mp6YfDq072yGfGldKtamByJdcWlfald3Yw"/>
+<div>
+<h3 class="font-label-md text-on-surface">Mariana Costa</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">mariana.costa@corporativo.com</p>
+</div>
+</div>
+<div class="col-span-1 md:col-span-2">
+<span class="inline-flex items-center px-3 py-1 bg-outline-variant text-on-surface-variant rounded-full font-label-sm text-[10px] uppercase tracking-wider">Colaborador</span>
+</div>
+<div class="col-span-1 md:col-span-2 flex items-center gap-xs">
+<div class="w-2 h-2 rounded-full bg-outline"></div>
+<span class="font-label-md text-on-surface">Inativo</span>
+</div>
+<div class="hidden md:block col-span-2 font-body-sm text-on-surface-variant">há 3 dias</div>
+<div class="col-span-1 flex justify-end">
+<button class="p-2 hover:bg-surface-container-highest rounded-full text-on-surface-variant transition-all active:scale-90">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</div>
+<!-- User Row 5 -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center px-md py-4 hover:bg-surface-container-low user-row-transition bg-surface-container-lowest">
+<div class="col-span-1 md:col-span-5 flex items-center gap-md">
+<img alt="User Avatar" class="w-12 h-12 rounded-full object-cover" data-alt="A portrait of a senior professional man with grey-streaked hair, wearing a high-quality light blue shirt. He is looking slightly away from the camera with a thoughtful expression. The background is a sophisticated glass-walled meeting room with natural daylight. The design is elegant and corporate." src="https://lh3.googleusercontent.com/aida/AP1WRLuu8ZxP36E6wYywNMt7ne8N5bZLaOLpAY4MFAWnQxGrhIek5_nDQQ8gn_39-2Hop9DDClfsmMhxz3SepgakwgBCQLZJ6ZU7QbWy4-oZitHhYw-z5cqfujrndJ_gdF-aACTBekbeEydllKZ40Hcwu-jUlWLV2uaxQDif3C4ZgVPf20KsQuB9Sw5ItfTHUrhdj7MoMkNpja5zpA89vzDv_iPPnWqRLIxtsIi5qpkpY6KKReZSUNo9cBYk7g"/>
+<div>
+<h3 class="font-label-md text-on-surface">Pedro Henrique</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">pedro.henrique@corporativo.com</p>
+</div>
+</div>
+<div class="col-span-1 md:col-span-2">
+<span class="inline-flex items-center px-3 py-1 bg-outline-variant text-on-surface-variant rounded-full font-label-sm text-[10px] uppercase tracking-wider">Colaborador</span>
+</div>
+<div class="col-span-1 md:col-span-2 flex items-center gap-xs">
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+<span class="font-label-md text-on-surface">Ativo</span>
+</div>
+<div class="hidden md:block col-span-2 font-body-sm text-on-surface-variant">Ontem, 11:30</div>
+<div class="col-span-1 flex justify-end">
+<button class="p-2 hover:bg-surface-container-highest rounded-full text-on-surface-variant transition-all active:scale-90">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Pagination Desktop -->
+<div class="hidden md:flex items-center justify-between px-md py-4 bg-surface-container-lowest border-t border-outline-variant">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Exibindo 5 de 42 usuários</span>
+<div class="flex gap-xs">
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="px-4 py-2 bg-secondary-container text-on-secondary-container rounded-lg font-label-md">1</button>
+<button class="px-4 py-2 hover:bg-surface-container-low rounded-lg font-label-md text-on-surface-variant">2</button>
+<button class="px-4 py-2 hover:bg-surface-container-low rounded-lg font-label-md text-on-surface-variant">3</button>
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple Micro-interactions
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('mousedown', () => {
+                el.style.transform = 'scale(0.96)';
+            });
+            el.addEventListener('mouseup', () => {
+                el.style.transform = '';
+            });
+            el.addEventListener('mouseleave', () => {
+                el.style.transform = '';
+            });
+        });
+
+        // Search Bar Focus Effect
+        const searchInput = document.querySelector('input[type="text"]');
+        if (searchInput) {
+            searchInput.addEventListener('focus', () => {
+                searchInput.parentElement.classList.add('ring-2', 'ring-secondary/20');
+            });
+            searchInput.addEventListener('blur', () => {
+                searchInput.parentElement.classList.remove('ring-2', 'ring-secondary/20');
+            });
+        }
+    </script>
+</body></html>

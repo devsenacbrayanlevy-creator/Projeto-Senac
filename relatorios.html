@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Relatórios</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9ff;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface">
+<!-- NAVIGATION DRAWER (Desktop) -->
+<aside class="fixed left-0 top-0 h-screen hidden md:flex flex-col border-r border-outline-variant bg-surface-container-low w-72 z-50">
+<div class="px-md py-lg">
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface">Workspace</h1>
+</div>
+<nav class="flex-1 px-sm space-y-base">
+<!-- Active state mapping: Reports is active -->
+<a class="flex items-center gap-sm text-on-surface-variant hover:bg-surface-container-highest rounded-lg px-4 py-3 transition-colors duration-200" href="principal.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-md text-body-md">Principal</span>
+</a>
+<a class="flex items-center gap-sm text-on-surface-variant hover:bg-surface-container-highest rounded-lg px-4 py-3 transition-colors duration-200" href="spaces.html">
+<span class="material-symbols-outlined" data-icon="workspaces">workspaces</span>
+<span class="font-body-md text-body-md">Espaços</span>
+</a>
+<a class="flex items-center gap-sm text-on-surface-variant hover:bg-surface-container-highest rounded-lg px-4 py-3 transition-colors duration-200" href="novareserva.html">
+<span class="material-symbols-outlined" data-icon="event_available">event_available</span>
+<span class="font-body-md text-body-md">Reserva de salas</span>
+</a>
+<a class="flex items-center gap-sm text-on-surface-variant hover:bg-surface-container-highest rounded-lg px-4 py-3 transition-colors duration-200" href="calendario.html">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-body-md text-body-md">Calendário</span>
+</a>
+<a class="flex items-center gap-sm text-on-surface-variant hover:bg-surface-container-highest rounded-lg px-4 py-3 transition-colors duration-200" href="gestaousuarios.html">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-body-md text-body-md">Usuários</span>
+</a>
+<a class="flex items-center gap-sm bg-secondary-container text-on-secondary-container rounded-lg px-4 py-3" href="relatorios.html">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-body-md text-body-md font-semibold">Relatórios</span>
+</a>
+<a class="flex items-center gap-sm text-on-surface-variant hover:bg-surface-container-highest rounded-lg px-4 py-3 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-md text-body-md">Configurações</span>
+</a>
+</nav>
+<div class="p-md border-t border-outline-variant mt-auto">
+<div class="flex items-center gap-sm">
+<img alt="User Profile Avatar" class="w-10 h-10 rounded-full bg-surface-variant" src="https://lh3.googleusercontent.com/aida/AP1WRLs7UR9c6oqCO7919HJE3l7i8aUlbUPb5ZhqDmkRQQlJGa7dXKU2L1JnN11irOOl_eMQImN9iQDV8A1R8DF9CYMR5CsceIlvnNqB1PUowYQS9hHJoH_TQ_gltELz5g5tonhhO6YFRZXc8upWJY3SQeZPCIHbCCBNMuDk3U2_105-1lw-B-MNWMeGZne0D_BxI4V1wOXd7BZGGdtqj2ErL9zCSefEuRMVjzvGCSh9YhXOKNTZQLaaQGWjsQc"/>
+<div>
+<p class="font-label-md text-on-surface">Fulano Ciclano</p>
+<p class="text-xs text-on-surface-variant">Professor de alguma coisa</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- MAIN CONTENT AREA -->
+<main class="md:ml-72 min-h-screen flex flex-col">
+<!-- TOP APP BAR -->
+<header class="sticky top-0 w-full z-40 flex justify-between items-center px-md py-base bg-surface border-b border-outline-variant">
+<div class="flex items-center gap-base">
+<button class="md:hidden p-2 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Workspace Manager</h2>
+</div>
+<div class="flex items-center gap-sm">
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-secondary" data-icon="search">search</span>
+</button>
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-transform active:scale-95 relative">
+<span class="material-symbols-outlined text-secondary" data-icon="notifications">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-secondary rounded-full"></span>
+</button>
+</div>
+</header>
+<!-- DASHBOARD BODY -->
+<div class="flex-1 px-md py-md max-w-container-max mx-auto w-full">
+<!-- HEADER SECTION -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-lg gap-md">
+<div>
+<h3 class="font-headline-lg text-headline-lg font-bold text-on-surface mb-xs">Relatórios Analíticos</h3>
+<p class="font-body-md text-on-surface-variant">Monitore o desempenho do seu espaço de trabalho em tempo real.</p>
+</div>
+<div class="flex gap-sm">
+<button class="flex items-center gap-xs px-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-on-surface font-label-md hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="picture_as_pdf">picture_as_pdf</span>
+                        PDF
+                    </button>
+<button class="flex items-center gap-xs px-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-on-surface font-label-md hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="description">description</span>
+                        Excel
+                    </button>
+<button class="flex items-center gap-xs px-4 py-2 bg-secondary text-on-secondary rounded-lg font-label-md shadow-sm hover:opacity-90 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="refresh">refresh</span>
+                        Atualizar
+                    </button>
+</div>
+</div>
+<!-- SUMMARY CARDS - Bento Style -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md mb-lg">
+<!-- Occupation Card -->
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0_4px_12px_rgba(15,39,68,0.05)] border border-outline-variant flex flex-col justify-between overflow-hidden relative group">
+<div class="absolute top-0 right-0 w-24 h-24 bg-secondary/5 rounded-bl-full transition-transform group-hover:scale-110"></div>
+<div>
+<p class="font-label-md text-on-surface-variant mb-base uppercase tracking-wider">Ocupação Média</p>
+<h4 class="font-display text-display text-secondary">78.4<span class="text-headline-md">%</span></h4>
+</div>
+<div class="flex items-center gap-xs text-[#22c55e] mt-md">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+<span class="font-label-md">+5.2% desde o mês passado</span>
+</div>
+</div>
+<!-- Space Card -->
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0_4px_12px_rgba(15,39,68,0.05)] border border-outline-variant flex flex-col justify-between relative group overflow-hidden">
+<div class="absolute top-0 right-0 w-24 h-24 bg-on-tertiary-container/5 rounded-bl-full transition-transform group-hover:scale-110"></div>
+<div>
+<p class="font-label-md text-on-surface-variant mb-base uppercase tracking-wider">Espaço Mais Usado</p>
+<h4 class="font-headline-lg text-headline-lg text-on-surface">Innovation Lab</h4>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant mt-md">
+<span class="material-symbols-outlined" data-icon="schedule">schedule</span>
+<span class="font-label-md">142 horas reservadas/semana</span>
+</div>
+</div>
+<!-- Capacity Card -->
+<div class="bg-on-background p-md rounded-xl shadow-lg flex flex-col justify-between text-white overflow-hidden relative">
+<div class="absolute -bottom-8 -right-8 w-32 h-32 bg-secondary/20 rounded-full blur-xl"></div>
+<div>
+<p class="font-label-md text-white/70 mb-base uppercase tracking-wider">Capacidade Total</p>
+<h4 class="font-display text-display">450</h4>
+</div>
+<div class="flex items-center gap-xs text-white/80 mt-md">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-label-md">Estações de trabalho ativas</span>
+</div>
+</div>
+</div>
+<!-- ANALYTICS GRID -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-md items-start">
+<!-- Chart Section: Pie Chart -->
+<div class="lg:col-span-5 bg-surface-container-lowest p-md rounded-xl shadow-[0_4px_12px_rgba(15,39,68,0.05)] border border-outline-variant h-full">
+<div class="flex items-center justify-between mb-lg">
+<h5 class="font-headline-sm text-headline-sm font-bold text-on-surface">Distribuição por Departamento</h5>
+<button class="text-on-surface-variant hover:text-secondary">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+<!-- SVG Pie Chart Visualization -->
+<div class="relative flex flex-col items-center py-md">
+<svg class="w-64 h-64 -rotate-90" viewbox="0 0 100 100">
+<!-- Background track -->
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#eff4ff" stroke-width="20"></circle>
+<!-- Segment 1: Engineering (Orange - secondary) -->
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#fb7800" stroke-dasharray="251.3" stroke-dashoffset="100.5" stroke-width="20"></circle>
+<!-- Segment 2: Design (Dark Blue - on-background) -->
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#0b1c30" stroke-dasharray="251.3" stroke-dashoffset="201" stroke-width="20"></circle>
+<!-- Segment 3: Marketing (Light Blue - tertiary) -->
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#4a5f7f" stroke-dasharray="251.3" stroke-dashoffset="238.7" stroke-width="20"></circle>
+</svg>
+<!-- Legend -->
+<div class="grid grid-cols-2 gap-x-md gap-y-sm mt-lg w-full">
+<div class="flex items-center gap-xs">
+<span class="w-3 h-3 rounded-full bg-secondary-container"></span>
+<span class="font-label-md text-on-surface-variant">Engineering (45%)</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="w-3 h-3 rounded-full bg-on-background"></span>
+<span class="font-label-md text-on-surface-variant">Design (40%)</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="w-3 h-3 rounded-full bg-tertiary"></span>
+<span class="font-label-md text-on-surface-variant">Marketing (15%)</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="w-3 h-3 rounded-full bg-surface-container"></span>
+<span class="font-label-md text-on-surface-variant">Others (5%)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Activity Log -->
+<div class="lg:col-span-7 bg-surface-container-lowest p-md rounded-xl shadow-[0_4px_12px_rgba(15,39,68,0.05)] border border-outline-variant">
+<div class="flex items-center justify-between mb-lg">
+<h5 class="font-headline-sm text-headline-sm font-bold text-on-surface">Histórico de Atividade</h5>
+<button class="text-secondary font-label-md hover:underline">Ver todos</button>
+</div>
+<div class="space-y-base max-h-[420px] overflow-y-auto custom-scrollbar pr-xs">
+<!-- Activity Item 1 -->
+<div class="flex items-center justify-between p-sm hover:bg-surface-container-low rounded-lg transition-colors border-b border-outline-variant/30 last:border-none">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-secondary-container/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+</div>
+<div>
+<p class="font-label-md text-on-surface">Reserva confirmada: Sala 302</p>
+<p class="text-[12px] text-on-surface-variant">Por: Beatriz Santos • Marketing</p>
+</div>
+</div>
+<span class="text-[12px] font-medium text-on-surface-variant whitespace-nowrap">Há 15 min</span>
+</div>
+<!-- Activity Item 2 -->
+<div class="flex items-center justify-between p-sm hover:bg-surface-container-low rounded-lg transition-colors border-b border-outline-variant/30 last:border-none">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-on-background/5 flex items-center justify-center text-on-background">
+<span class="material-symbols-outlined" data-icon="cleaning_services">cleaning_services</span>
+</div>
+<div>
+<p class="font-label-md text-on-surface">Status alterado: Em Limpeza</p>
+<p class="text-[12px] text-on-surface-variant">Espaço: Creative Studio</p>
+</div>
+</div>
+<span class="text-[12px] font-medium text-on-surface-variant whitespace-nowrap">Há 1 hora</span>
+</div>
+<!-- Activity Item 3 -->
+<div class="flex items-center justify-between p-sm hover:bg-surface-container-low rounded-lg transition-colors border-b border-outline-variant/30 last:border-none">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-error-container/20 flex items-center justify-center text-error">
+<span class="material-symbols-outlined" data-icon="cancel">cancel</span>
+</div>
+<div>
+<p class="font-label-md text-on-surface">Reserva cancelada</p>
+<p class="text-[12px] text-on-surface-variant">Por: João Silva • Engineering</p>
+</div>
+</div>
+<span class="text-[12px] font-medium text-on-surface-variant whitespace-nowrap">Há 3 horas</span>
+</div>
+<!-- Activity Item 4 -->
+<div class="flex items-center justify-between p-sm hover:bg-surface-container-low rounded-lg transition-colors border-b border-outline-variant/30 last:border-none">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-secondary-container/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+</div>
+<div>
+<p class="font-label-md text-on-surface">Nova reserva recorrente</p>
+<p class="text-[12px] text-on-surface-variant">Por: Mariana Costa • Design</p>
+</div>
+</div>
+<span class="text-[12px] font-medium text-on-surface-variant whitespace-nowrap">Ontem</span>
+</div>
+<!-- Activity Item 5 -->
+<div class="flex items-center justify-between p-sm hover:bg-surface-container-low rounded-lg transition-colors border-b border-outline-variant/30 last:border-none">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-on-background/5 flex items-center justify-center text-on-background">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</div>
+<div>
+<p class="font-label-md text-on-surface">Horário atualizado</p>
+<p class="text-[12px] text-on-surface-variant">Espaço: Focus Zone 2</p>
+</div>
+</div>
+<span class="text-[12px] font-medium text-on-surface-variant whitespace-nowrap">Ontem</span>
+</div>
+</div>
+</div>
+</div>
+<!-- BOTTOM SPACING FOR MOBILE NAV -->
+<div class="h-24 md:hidden"></div>
+</div>
+</main>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-surface": "#213145",
+                    "surface": "#f8f9ff",
+                    "surface-dim": "#cbdbf5",
+                    "on-tertiary-container": "#617798",
+                    "on-secondary-fixed": "#321200",
+                    "surface-container-lowest": "#ffffff",
+                    "on-background": "#0b1c30",
+                    "surface-tint": "#5d5f5f",
+                    "surface-variant": "#d3e4fe",
+                    "surface-container-high": "#dce9ff",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#444748",
+                    "on-secondary-container": "#592600",
+                    "tertiary-container": "#ffffff",
+                    "on-secondary-fixed-variant": "#753400",
+                    "error": "#ba1a1a",
+                    "outline-variant": "#c4c7c8",
+                    "primary": "#5d5f5f",
+                    "secondary-fixed": "#ffdbc8",
+                    "inverse-on-surface": "#eaf1ff",
+                    "on-surface": "#0b1c30",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-tertiary-fixed-variant": "#324866",
+                    "secondary": "#994700",
+                    "tertiary-fixed-dim": "#b2c8ed",
+                    "tertiary-fixed": "#d4e3ff",
+                    "on-error": "#ffffff",
+                    "primary-fixed": "#e2e2e2",
+                    "inverse-primary": "#c6c6c7",
+                    "on-primary-fixed": "#1a1c1c",
+                    "secondary-fixed-dim": "#ffb68b",
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#f8f9ff",
+                    "error-container": "#ffdad6",
+                    "surface-container-low": "#eff4ff",
+                    "on-primary-container": "#747676",
+                    "on-error-container": "#93000a",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed": "#021c39",
+                    "background": "#f8f9ff",
+                    "outline": "#747878",
+                    "on-primary-fixed-variant": "#454747",
+                    "secondary-container": "#fb7800",
+                    "tertiary": "#4a5f7f",
+                    "surface-container": "#e5eeff",
+                    "primary-fixed-dim": "#c6c6c7",
+                    "primary-container": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "48px",
+                    "xs": "4px",
+                    "md": "24px",
+                    "base": "8px",
+                    "margin": "32px",
+                    "sm": "12px",
+                    "gutter": "24px",
+                    "xl": "80px",
+                    "container-max": "1440px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "headline-lg-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "display": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+</body></html>
